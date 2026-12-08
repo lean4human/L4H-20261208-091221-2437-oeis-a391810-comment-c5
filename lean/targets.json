@@ -24,6 +24,30 @@
           "value": "这一恒等式用行号的三次多项式精确求出每个适用 Laurent 系数行中指数为 −4 的带符号系数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 4 the selected column is the inclusive endpoint B₄ = 4, and the cubic gives −2. The j = 0 summand is zero for positive n. The j = −(n+1) summand has nonpositive part equal to the constant −1.",
+        "correspondence": {
+          "conclusion": "(C.5) T(n,4) = -(n-3)*(n^2 - 3*n + 8)/6 for n >= 4.",
+          "correspondence": "HahnSeries.single j 1 is x^j and binomial powers use zpow. The coefficientwise finsum ranges over every integer j and equals the coefficient of the original series by finite co-support and a uniform lower order bound. Rational coercions preserve subtraction, the sign, and division by 6.",
+          "definitions": "T(n,k) is the coefficient at exponent −k of the bilateral expansion at zero. Each summand uses j in ℤ, the monomial x^j, and integer exponent n+j in ℚ((x)).",
+          "hypotheses": "The underlying row exists for positive integer n. The conjecture applies to every integer n ≥ 4. Then floor((n+1)/2)^2 ≥ 4, so the selected entry is inside the displayed row.",
+          "reviewer": "site-review-7B1atButkimtWAkQfZ5t_Pw2rtOHpBTIo1V1BQo0dJo",
+          "scope": "The target covers COMMENT (C.5) for its entire stated range. The constant and other columns, endpoint formulas, and row moments are separate claims.",
+          "source_statement": "Paul D. Hanna, OEIS A391810 internal revision 39, 3 February 2026. The NAME line and Formula (1) define T(n,k); COMMENT (C.5) states the signed cubic for every n >= 4."
+        },
+        "dependencies": "The frozen target uses Mathlib LaurentSeries and HahnSeries. Ma and Zhang v4, Lemma 1 and Corollaries 1–2, establish the written coefficient bridge and formula. TrureTuring 319003fd4 has the corresponding series and C.5 declarations.",
+        "domains": "The Lean row index n and column index k are naturals; the bound n ≥ 4 identifies the same rows as the source integers. The Laurent exponent and bilateral index are integers, and coefficients are rational.",
+        "evidence": {
+          "audit_sha256": "0e2ca891bdcb2cc24e5f06818a269f2b2096337fe244ad1a56a43ee1b2378905",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96cf1c266ff039cad15ca29ccedc4b83b602e5df250770bd5b708cfd67c20324"
+        },
+        "nonvacuity": "There is a well-defined Laurent series for every eligible row. The theorem includes n = 4 and every larger integer n.",
+        "preparer": "site-publication-cc531744b66fa5555b77cd79f225c8cfde8bbad0",
+        "reviewer": "site-review-7B1atButkimtWAkQfZ5t_Pw2rtOHpBTIo1V1BQo0dJo",
+        "source_sha256": "ef6209d8f9ec6ddef1572c182bc6d73170ecef51471c5248257b5623c86be745",
+        "target_digest": "d8d9463b2dfbecc26282c448d93759f9d845e3232c4734eaff0555cb77dfde7d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "cc531744b66fa5555b77cd79f225c8cfde8bbad0",
         "sha256": "ef6209d8f9ec6ddef1572c182bc6d73170ecef51471c5248257b5623c86be745"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8d9463b2dfbecc26282c448d93759f9d845e3232c4734eaff0555cb77dfde7d"
     }
   }
