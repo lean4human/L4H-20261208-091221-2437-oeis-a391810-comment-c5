@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091221-2437-oeis-a391810-comment-c5",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, consider the formal Laurent series at zero\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nwhere $k\\ge 0$ and negative integer powers use inverses in $\\mathbb Q((x))$. The outer sum is over all integers $j$. Each fixed coefficient has only finitely many nonzero contributions, and the least exponents of the nonzero summands are uniformly bounded below. The nonpositive coefficients are the integer coefficients of the polynomial $P_n(y)=-1+\\sum_{h=1}^{n}y^h(1-y^h)^{n-h}$ in $y=x^{-1}$. The displayed row of the triangle runs from $k=0$ through $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$, with all coefficients for $k>B_n$ equal to zero.\n\nDoes Hanna's COMMENT (C.5) hold for every integer $n\\ge 4$?\n$$\nT(n,4)=-\\frac{(n-3)(n^2-3n+8)}{6}.\n$$",
+          "title": "Hanna’s OEIS A391810 COMMENT (C.5) on the fourth negative Laurent coefficient",
+          "value": "The identity evaluates the signed coefficient at exponent −4 in every eligible Laurent row using a cubic polynomial in the row index."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，考虑在零点的形式 Laurent 级数\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\n其中 $k\\ge 0$，负整数幂用 $\\mathbb Q((x))$ 中的逆元定义。外层求和指标 $j$ 遍历所有整数。每个固定次数的系数仅有有限多个非零贡献，各非零项的最低指数有统一下界。非正次幂的系数是以 $y=x^{-1}$ 为变量的整数系数多项式 $P_n(y)=-1+\\sum_{h=1}^{n}y^h(1-y^h)^{n-h}$ 的相应系数。三角表第 $n$ 行从 $k=0$ 到 $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$（含两个端点），且 $k>B_n$ 时系数均为零。\n\nHanna 的 COMMENT (C.5) 是否对所有整数 $n\\ge 4$ 成立？\n$$\nT(n,4)=-\\frac{(n-3)(n^2-3n+8)}{6}.\n$$",
+          "title": "Hanna 的 OEIS A391810 COMMENT (C.5) 猜想：第 4 个负次 Laurent 系数",
+          "value": "这一恒等式用行号的三次多项式精确求出每个适用 Laurent 系数行中指数为 −4 的带符号系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Revision 39 (3 February 2026), COMMENTS (%C), (C.5): \"(C.5) T(n,4) = -(n-3)*(n^2 - 3*n + 8)/6 for n >= 4.\" NAME, the COMMENTS row-bound line, and FORMULA (1) specify the coefficients and their finite row.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed this formula in A391810. Haobo Ma and Wenlin Zhang gave a written proof for all n ≥ 4 in Corollary 2 of version 4, DOI 10.5281/zenodo.23885969. TrureTuring contributors formalized the same formula in the final conjunct of HannaLaurentDivisorFormula.divisor_formula.",
+        "revision": "cc531744b66fa5555b77cd79f225c8cfde8bbad0",
+        "sha256": "ef6209d8f9ec6ddef1572c182bc6d73170ecef51471c5248257b5623c86be745"
+      },
+      "state": "preparing",
+      "target_digest": "d8d9463b2dfbecc26282c448d93759f9d845e3232c4734eaff0555cb77dfde7d"
+    }
+  }
 }
