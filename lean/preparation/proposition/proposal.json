@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, consider the formal Laurent series at zero\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nwhere $k\\ge 0$ and negative integer powers use inverses in $\\mathbb Q((x))$. The outer sum is over all integers $j$. Each fixed coefficient has only finitely many nonzero contributions, and the least exponents of the nonzero summands are uniformly bounded below.",
+      "id": "coefficient-of-bilateral-laurent-series",
+      "lean_fragment": "noncomputable def a391810Entry (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ,\n    let monomial : LaurentSeries ℚ := HahnSeries.single j 1\n    (monomial * (1 - monomial) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Hanna's COMMENT (C.5) hold for every integer $n\\ge 4$?\n$$\nT(n,4)=-\\frac{(n-3)(n^2-3n+8)}{6}.\n$$",
+      "id": "comment-c5-full-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    a391810Entry n 4 = -(((n : ℚ) - 3) * ((n : ℚ) ^ 2 - 3 * n + 8)) / 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc531744b66fa5555b77cd79f225c8cfde8bbad0",
+  "reading": {
+    "en": {
+      "contribution": "COMMENT (C.5) gives a cubic that evaluates the coefficient at exponent −4 for every row n ≥ 4.",
+      "credit": "Paul D. Hanna posed (C.5), recorded in OEIS A391810 revision 39. Haobo Ma and Wenlin Zhang proved it in Corollary 2 of version 4 of their note. TrureTuring contributors formalized the same identity in the final conjunct of divisor_formula.",
+      "motivation": "Hanna lists conjectural formulas for signed coefficients of the bilateral Laurent expansion in A391810.",
+      "statement": "For each integer $n\\ge 1$, consider the formal Laurent series at zero\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\nwhere $k\\ge 0$ and negative integer powers use inverses in $\\mathbb Q((x))$. The outer sum is over all integers $j$. Each fixed coefficient has only finitely many nonzero contributions, and the least exponents of the nonzero summands are uniformly bounded below. The nonpositive coefficients are the integer coefficients of the polynomial $P_n(y)=-1+\\sum_{h=1}^{n}y^h(1-y^h)^{n-h}$ in $y=x^{-1}$. The displayed row of the triangle runs from $k=0$ through $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$, with all coefficients for $k>B_n$ equal to zero.\n\nDoes Hanna's COMMENT (C.5) hold for every integer $n\\ge 4$?\n$$\nT(n,4)=-\\frac{(n-3)(n^2-3n+8)}{6}.\n$$",
+      "title": "Hanna’s OEIS A391810 COMMENT (C.5) on the fourth negative Laurent coefficient"
+    },
+    "zh": {
+      "contribution": "(C.5) 用一个三次多项式求出每个 n ≥ 4 的行中指数 −4 的系数。",
+      "credit": "Paul D. Hanna 提出 (C.5)，可见 OEIS A391810 第 39 版。Haobo Ma 与 Wenlin Zhang 在第 4 版论文的推论 2 中给出证明。TrureTuring 贡献者在 divisor_formula 的最后一个合取项中形式化了同一恒等式。",
+      "motivation": "Hanna 在 OEIS A391810 中列出了双边 Laurent 展开式的带符号系数猜想。",
+      "statement": "对每个整数 $n\\ge 1$，考虑在零点的形式 Laurent 级数\n$$\nS_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\n$$\n其中 $k\\ge 0$，负整数幂用 $\\mathbb Q((x))$ 中的逆元定义。外层求和指标 $j$ 遍历所有整数。每个固定次数的系数仅有有限多个非零贡献，各非零项的最低指数有统一下界。非正次幂的系数是以 $y=x^{-1}$ 为变量的整数系数多项式 $P_n(y)=-1+\\sum_{h=1}^{n}y^h(1-y^h)^{n-h}$ 的相应系数。三角表第 $n$ 行从 $k=0$ 到 $B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2$（含两个端点），且 $k>B_n$ 时系数均为零。\n\nHanna 的 COMMENT (C.5) 是否对所有整数 $n\\ge 4$ 成立？\n$$\nT(n,4)=-\\frac{(n-3)(n^2-3n+8)}{6}.\n$$",
+      "title": "Hanna 的 OEIS A391810 COMMENT (C.5) 猜想：第 4 个负次 Laurent 系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091221-2437-oeis-a391810-comment-c5",
+  "review_scope": {
+    "boundary_cases": "At n = 4 the selected column is the inclusive endpoint B₄ = 4, and the cubic gives −2. The j = 0 summand is zero for positive n. The j = −(n+1) summand has nonpositive part equal to the constant −1.",
+    "correspondence": {
+      "conclusion": "(C.5) T(n,4) = -(n-3)*(n^2 - 3*n + 8)/6 for n >= 4.",
+      "correspondence": "HahnSeries.single j 1 is x^j and binomial powers use zpow. The coefficientwise finsum ranges over every integer j and equals the coefficient of the original series by finite co-support and a uniform lower order bound. Rational coercions preserve subtraction, the sign, and division by 6.",
+      "definitions": "T(n,k) is the coefficient at exponent −k of the bilateral expansion at zero. Each summand uses j in ℤ, the monomial x^j, and integer exponent n+j in ℚ((x)).",
+      "hypotheses": "The underlying row exists for positive integer n. The conjecture applies to every integer n ≥ 4. Then floor((n+1)/2)^2 ≥ 4, so the selected entry is inside the displayed row.",
+      "reviewer": "site-review-7B1atButkimtWAkQfZ5t_Pw2rtOHpBTIo1V1BQo0dJo",
+      "scope": "The target covers COMMENT (C.5) for its entire stated range. The constant and other columns, endpoint formulas, and row moments are separate claims.",
+      "source_statement": "Paul D. Hanna, OEIS A391810 internal revision 39, 3 February 2026. The NAME line and Formula (1) define T(n,k); COMMENT (C.5) states the signed cubic for every n >= 4."
+    },
+    "dependencies": "The frozen target uses Mathlib LaurentSeries and HahnSeries. Ma and Zhang v4, Lemma 1 and Corollaries 1–2, establish the written coefficient bridge and formula. TrureTuring 319003fd4 has the corresponding series and C.5 declarations.",
+    "domains": "The Lean row index n and column index k are naturals; the bound n ≥ 4 identifies the same rows as the source integers. The Laurent exponent and bilateral index are integers, and coefficients are rational.",
+    "nonvacuity": "There is a well-defined Laurent series for every eligible row. The theorem includes n = 4 and every larger integer n.",
+    "preparer": "site-publication-cc531744b66fa5555b77cd79f225c8cfde8bbad0",
+    "reviewer": "site-review-7B1atButkimtWAkQfZ5t_Pw2rtOHpBTIo1V1BQo0dJo",
+    "source_sha256": "ef6209d8f9ec6ddef1572c182bc6d73170ecef51471c5248257b5623c86be745",
+    "target_digest": "d8d9463b2dfbecc26282c448d93759f9d845e3232c4734eaff0555cb77dfde7d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Revision 39 (3 February 2026), COMMENTS (%C), (C.5): \"(C.5) T(n,4) = -(n-3)*(n^2 - 3*n + 8)/6 for n >= 4.\" NAME, the COMMENTS row-bound line, and FORMULA (1) specify the coefficients and their finite row.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed this formula in A391810. Haobo Ma and Wenlin Zhang gave a written proof for all n ≥ 4 in Corollary 2 of version 4, DOI 10.5281/zenodo.23885969. TrureTuring contributors formalized the same formula in the final conjunct of HannaLaurentDivisorFormula.divisor_formula.",
+    "revision": "cc531744b66fa5555b77cd79f225c8cfde8bbad0",
+    "sha256": "ef6209d8f9ec6ddef1572c182bc6d73170ecef51471c5248257b5623c86be745"
+  },
+  "source_digest": "ef6209d8f9ec6ddef1572c182bc6d73170ecef51471c5248257b5623c86be745",
+  "sources": {
+    "README.md": {
+      "sha256": "ef6209d8f9ec6ddef1572c182bc6d73170ecef51471c5248257b5623c86be745"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\n/-- The coefficient of (x^{-k}) in the bilateral Laurent series at zero.\nFor positive row indices, each coefficient has finite support in the summation index. -/\nnoncomputable def a391810Entry (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ,\n    let monomial : LaurentSeries ℚ := HahnSeries.single j 1\n    (monomial * (1 - monomial) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n\n/-- OEIS A391810, COMMENT (C.5). Division is exact in `ℚ`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    a391810Entry n 4 = -(((n : ℚ) - 3) * ((n : ℚ) ^ 2 - 3 * n + 8)) / 6\n",
+    "state": "preparing",
+    "target_digest": "d8d9463b2dfbecc26282c448d93759f9d845e3232c4734eaff0555cb77dfde7d"
+  },
+  "target_id": "proposition"
+}
