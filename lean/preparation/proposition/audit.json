@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 4 the selected column is the inclusive endpoint B₄ = 4, and the cubic gives −2. The j = 0 summand is zero for positive n. The j = −(n+1) summand has nonpositive part equal to the constant −1.",
+      "clause": "coefficient-of-bilateral-laurent-series",
+      "conclusion": "The finsum at exponent −k denotes the same coefficient as the original Laurent series. The inverse-variable polynomial computes it exactly.",
+      "definitions": "T(n,k) is the coefficient at exponent −k of the bilateral expansion at zero. Each summand uses j in ℤ, the monomial x^j, and integer exponent n+j in ℚ((x)).",
+      "dependencies": "HahnSeries support and hsum; Ma–Zhang v4, Lemma 1; fixed upstream summand_lower_bound, coefficient_finite and series_coefficient.",
+      "hypotheses": "For n ≥ 1 the j = 0 term vanishes and the nonzero-index summand is interpreted in the Laurent field at zero.",
+      "nonvacuity": "There is a well-defined Laurent series for every eligible row. The theorem includes n = 4 and every larger integer n.",
+      "quantifiers": "All j ∈ ℤ contribute to the definition for each positive row n and each k ≥ 0.",
+      "scope_and_credit": "Hanna supplies the originating row and coefficient definition. Ma and Zhang prove the polynomial bridge and support bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 the cubic equals −2 and the entry is on the row endpoint.",
+      "clause": "comment-c5-full-range",
+      "conclusion": "(C.5) T(n,4) = -(n-3)*(n^2 - 3*n + 8)/6 for n >= 4.",
+      "definitions": "a391810Entry n 4 is the signed coefficient at exponent −4. Its value and the cubic are compared in ℚ.",
+      "dependencies": "Ma–Zhang v4, Corollary 2, pp. 3–4; TrureTuring divisor_formula, final conjunct at line 105, proof at lines 145–168.",
+      "hypotheses": "4 ≤ n is the sole restriction. It implies 4 ≤ Bₙ.",
+      "nonvacuity": "Every integer n ≥ 4 is represented by an eligible natural, and each such row is defined by the bilateral Laurent series.",
+      "quantifiers": "The claim is universal over all n ≥ 4, including n = 4.",
+      "scope_and_credit": "Hanna proposed exactly (C.5). Ma and Zhang proved it in the written note. The linked TrureTuring result covers the same full range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "96cf1c266ff039cad15ca29ccedc4b83b602e5df250770bd5b708cfd67c20324",
+  "repository": "lean4human/L4H-20261208-091221-2437-oeis-a391810-comment-c5",
+  "reviewer_operation": "site-review-7B1atButkimtWAkQfZ5t_Pw2rtOHpBTIo1V1BQo0dJo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME and Formula (1) define the signed nonpositive coefficients of the bilateral series at zero. COMMENT (C.5) singles out k = 4, n ≥ 4 and the exact negative cubic divided by 6. The bilingual published content, frozen manuscript, and Lean target agree. Finiteness and the lower support bound follow from the positive-j order j and the negative-j order h(h−n−1) for j = −h. Lemma 1 of Ma and Zhang v4 proves the stated polynomial description and row bound. The contribution at h = n+1 is the constant −1, and the top-degree terms in even rows cancel in pairs. Corollary 2 proves the entire formula using the divisors 1, 2 and 4.",
+  "source_digest": "ef6209d8f9ec6ddef1572c182bc6d73170ecef51471c5248257b5623c86be745",
+  "target_id": "proposition"
+}
